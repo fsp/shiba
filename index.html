@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shiba Browser for macOS</title>
+<meta name="description" content="Shiba is an Arc-style web browser for macOS built on Apple's WebKit.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+  :root { color-scheme: light dark; --fg:#1d1d1f; --muted:#6e6e73; --bg:#fbfaf7; --card:#fff; --line:#e6e3dc; --accent:#c8641e; }
+  @media (prefers-color-scheme: dark) { :root { --fg:#f2f1ee; --muted:#a1a09c; --bg:#151413; --card:#1e1d1b; --line:#33312d; --accent:#e8873f; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 64px 24px 80px; }
+  header { display:flex; gap:24px; align-items:center; margin-bottom:40px; }
+  header img { width:112px; height:112px; flex:none; }
+  h1 { font-size:40px; line-height:1.1; margin:0 0 6px; letter-spacing:-0.02em; }
+  .lede { color:var(--muted); margin:0; font-size:19px; }
+  h2 { font-size:21px; margin:44px 0 12px; letter-spacing:-0.01em; }
+  .download { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:24px; }
+  .btn { display:inline-block; background:var(--accent); color:#fff; text-decoration:none; font-weight:600; padding:12px 22px; border-radius:10px; }
+  .meta { color:var(--muted); font-size:14px; margin:12px 0 0; }
+  code { font:14px ui-monospace, "SF Mono", Menlo, monospace; background:var(--line); padding:1px 5px; border-radius:5px; overflow-wrap:anywhere; }
+  pre { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 14px; overflow-x:auto; }
+  pre code { background:none; padding:0; }
+  ul, ol { padding-left: 22px; } li { margin: 4px 0; }
+  footer { margin-top:56px; color:var(--muted); font-size:14px; border-top:1px solid var(--line); padding-top:16px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="icon.svg" alt="Shiba app icon">
+    <div>
+      <h1>Shiba Browser</h1>
+      <p class="lede">An Arc-style web browser for macOS, built on Apple's WebKit.</p>
+    </div>
+  </header>
+
+  <p>Shiba is a general-purpose web browser for the Mac. It uses <code>WKWebView</code>, so pages are rendered by the same WebKit engine as Safari and get its security fixes with every macOS update. Shiba adds the interface around it: a sidebar of tabs organised in Spaces, a command bar, and tools for everyday browsing. It loads any website the user types or opens from another app, and can be set as the default browser.</p>
+
+  <section class="download">
+    <a class="btn" href="Shiba.zip" download>Download Shiba for Mac</a>
+    <p class="meta">Version 0.1 · 4.1 MB zip · macOS 14 or newer · Apple silicon<br>
+    Bundle ID <code>ch.spaini.shiba</code> · Signed with Developer ID Application: Flavio Spaini (295M8L5WQB) and notarized by Apple<br>
+    SHA-256 <code>391547380f818947088d4e307df265926aff86ca7bb9747a01554725dc40b34e</code></p>
+  </section>
+
+  <h2>Opening the download</h2>
+  <p>No account or sign-in is needed. Unzip <code>Shiba.zip</code>, move <code>Shiba.app</code> to Applications and open it. The app is notarized, so macOS opens it after the usual “downloaded from the internet” question.</p>
+
+  <h2>What Shiba does</h2>
+  <ul>
+    <li><strong>Spaces</strong>: separate sets of tabs (for example Work and Private), each with its own colour and, optionally, its own logins.</li>
+    <li><strong>Sidebar tabs</strong> with Favorites, tabs grouped by site, and your own groups. Every tab, including grouped ones, has the same right-click menu.</li>
+    <li><strong>Command bar</strong> (⌘T) to search the web, history and open tabs.</li>
+    <li><strong>Split view</strong>, and <strong>Little Shiba</strong>, a small window for links opened from other apps.</li>
+    <li>Reader mode, automatic cookie-banner rejection, full-page capture, adaptive dark mode, find on page, and price watching for shop pages.</li>
+    <li><strong>Read later</strong> and <strong>Collections</strong>: put a tab aside to read later, or gather pages into collections.</li>
+    <li>Standard browser features: downloads, file uploads, sign-in popups, camera and microphone prompts, find in page, zoom.</li>
+  </ul>
+
+  <h2>Why Shiba asks for web browser passkey access</h2>
+  <p>Many sites now let people sign in with a passkey or a security key through WebAuthn. Today Shiba cannot offer this, because <code>WKWebView</code> in a third-party app only handles WebAuthn for the app's own associated domains. With the Web Browser Public Key Credential Requests entitlement, Shiba will pass each site's WebAuthn request to macOS through <code>ASAuthorizationWebBrowserPublicKeyCredentialManager</code>, so users can sign in with passkeys from iCloud Keychain or their password manager on any website, with the relying party set to the site actually shown in the tab.</p>
+
+  <footer>Shiba is made by Flavio Spaini in Switzerland. No account, tracking or analytics.</footer>
+</main>
+</body>
+</html>
